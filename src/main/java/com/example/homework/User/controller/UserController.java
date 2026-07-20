@@ -1,7 +1,7 @@
-package com.example.homework.controller;
+package com.example.homework.User.controller;
 
-import com.example.homework.Service.UserService;
-import com.example.homework.dto.*;
+import com.example.homework.User.controller.dto.*;
+import com.example.homework.User.controller.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

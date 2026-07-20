@@ -1,4 +1,4 @@
-package com.example.homework.dto;
+package com.example.homework.User.controller.dto;
 
 import lombok.Getter;
 

@@ -1,8 +1,7 @@
-package com.example.homework.controller;
+package com.example.homework.Schedule.controller;
 
-import com.example.homework.Repository.ScheduleRepository;
-import com.example.homework.Service.ScheduleService;
-import com.example.homework.dto.*;
+import com.example.homework.Schedule.controller.dto.*;
+import com.example.homework.Schedule.controller.service.ScheduleService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

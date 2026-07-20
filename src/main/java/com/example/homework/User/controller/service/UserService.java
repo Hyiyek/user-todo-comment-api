@@ -1,8 +1,8 @@
-package com.example.homework.Service;
+package com.example.homework.User.controller.service;
 
-import com.example.homework.Enity.User;
-import com.example.homework.Repository.UserRepository;
-import com.example.homework.dto.*;
+import com.example.homework.User.controller.dto.*;
+import com.example.homework.User.controller.enity.User;
+import com.example.homework.User.controller.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

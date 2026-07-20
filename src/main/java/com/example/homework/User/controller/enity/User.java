@@ -1,4 +1,4 @@
-package com.example.homework.Enity;
+package com.example.homework.User.controller.enity;
 
 import jakarta.persistence.*;
 import lombok.Getter;
