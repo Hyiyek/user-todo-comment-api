@@ -2,6 +2,7 @@ package com.example.homework.User.controller;
 
 import com.example.homework.User.controller.dto.*;
 import com.example.homework.User.controller.service.UserService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -22,6 +23,14 @@ public class UserController {
         return ResponseEntity.status(HttpStatus.CREATED).body(result);
 
 
+    }
+
+    @PostMapping("/users/signup")
+    public ResponseEntity<userSignupResponse> signup(
+            @Valid @RequestBody userSignupRequest request
+    ) {
+        userSignupResponse result = userService.signup(request);
+        return ResponseEntity.status(HttpStatus.CREATED).body(result);
     }
 
     @GetMapping("/users")

@@ -15,17 +15,17 @@ import java.util.List;
 public class UserService {
     private final UserRepository userRepository;
 
-
     @Transactional
     public CreateUserResponse save(CreateUserRequest requst){
-        User user = new User(requst.getUsername(),requst.getEmail());
+        User user = new User(requst.getUsername(),requst.getEmail(),requst.getPassword());
 
         User saveUser = userRepository.save(user);
 
         return new CreateUserResponse(
                 saveUser.getId(),
                 saveUser.getUsername(),
-                saveUser.getEmail()
+                saveUser.getEmail(),
+                saveUser.getPassword()
         );
     }
 
@@ -41,9 +41,7 @@ public class UserService {
                     user.getEmail()
             );
 
-
             dtos.add(dto);
-
         }
         return dtos;
     }
@@ -59,20 +57,42 @@ public class UserService {
                 users.getEmail()
         );
     }
+
     @Transactional
     public void delete(Long userId) {
         boolean existence = userRepository.existsById(userId);
         if (!existence) {
-            throw new IllegalStateException("존재하지 않는 영화입니다.");
+            throw new IllegalStateException("존재하지 않는 유저입니다.");
         }
 
         userRepository.deleteById(userId);
     }
 
-    public updateUserResponse update(Long UserId, updateUserRequest request ) {
+    @Transactional
+    public userSignupResponse signup(userSignupRequest requestDto) {
+
+        User user = new User(
+                requestDto.getUsername(),
+                requestDto.getEmail(),
+                requestDto.getPassword()
+        );
+
+
+        User savedUser = userRepository.save(user);
+
+
+        return new userSignupResponse(
+                savedUser.getId(),
+                savedUser.getUsername(),
+                savedUser.getEmail()
+        );
+    }
+
+    @Transactional // 👈 update에도 @Transactional을 붙여주시는 것이 좋습니다.
+    public updateUserResponse update(Long UserId, updateUserRequest request) {
 
         User users = userRepository.findById(UserId)
-                .orElseThrow(() -> new IllegalStateException("존재하지 않는 영화입니다."));
+                .orElseThrow(() -> new IllegalStateException("존재하지 않는 유저입니다."));
 
         users.update(request.getUsername(),request.getEmail());
 
@@ -80,9 +100,6 @@ public class UserService {
                 users.getId(),
                 users.getUsername(),
                 users.getEmail()
-
         );
     }
 }
-
-
