@@ -88,7 +88,7 @@ public class UserService {
         );
     }
 
-    @Transactional // 👈 update에도 @Transactional을 붙여주시는 것이 좋습니다.
+    @Transactional
     public updateUserResponse update(Long UserId, updateUserRequest request) {
 
         User users = userRepository.findById(UserId)
